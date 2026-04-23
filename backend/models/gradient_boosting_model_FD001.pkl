@@ -1,0 +1,15 @@
+import joblib
+import os # <-- Import the os module
+
+# --- ADD THIS CODE BLOCK BEFORE SAVING ---
+MODELS_DIR = 'models'
+if not os.path.exists(MODELS_DIR):
+    print(f"Creating directory: {MODELS_DIR}")
+    os.makedirs(MODELS_DIR)
+# --- END OF NEW CODE BLOCK ---
+
+
+# --- This line will now work correctly ---
+print("Saving Gradient Boosting model...")
+joblib.dump(gbr, f'{MODELS_DIR}/gradient_boosting_model_FD001.pkl')
+print("Model saved successfully!")
